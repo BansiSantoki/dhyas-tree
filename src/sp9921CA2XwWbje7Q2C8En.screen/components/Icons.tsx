@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 
-const base = 'h-[40px] w-[40px] sm:h-[44px] sm:w-[44px]'
+const base = 'h-[clamp(26px,4.2dvh,42px)] w-[clamp(26px,4.2dvh,42px)]'
 
 export function WhatsAppIcon() {
   return (
@@ -95,7 +95,7 @@ export function MailIcon() {
       stroke="currentColor"
       strokeWidth="2.4"
       strokeLinejoin="round"
-      animate={{ y: [0, -3.5, 0, -1.5, 0], rotate: [0, -3, 3, 0] }}
+      animate={{ y: [0, -3, 0, -1.5, 0], rotate: [0, -3, 3, 0] }}
       transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 0.9, ease: 'easeInOut' }}
     >
       <rect x="4" y="7.5" width="24" height="17" rx="2.5" />
@@ -110,14 +110,14 @@ export function PinIcon() {
       {/* Subtle location ripple at pin tip */}
       <motion.span
         aria-hidden
-        className="absolute -bottom-0.5 h-2.5 w-6 rounded-full border border-white/75"
+        className="absolute -bottom-0.5 h-2 w-5 rounded-full border border-white/75"
         animate={{ scale: [0.55, 1.35], opacity: [0.65, 0] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
       />
       <motion.svg
         viewBox="0 0 32 32"
         className={base}
-        animate={{ y: [0, -5, 0, -2, 0] }}
+        animate={{ y: [0, -4.5, 0, -2, 0] }}
         transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 0.9, ease: 'easeInOut' }}
       >
         <path

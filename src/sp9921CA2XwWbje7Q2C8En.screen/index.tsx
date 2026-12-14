@@ -87,28 +87,25 @@ export default function Links(props: Props) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative isolate flex h-dvh w-full flex-col overflow-hidden font-sans text-ink">
-        {/* Fixed cream/blue decorative background layer */}
+      <div className="fixed inset-0 isolate flex h-dvh w-full flex-col overflow-hidden font-sans text-ink">
+        {/* Fixed cream/blue decorative background */}
         <FixedBackground />
 
-        {/* Fixed top hero (logo, tagline, building image) — stays stationary while cards scroll */}
-        <HeroSection />
+        {/* Completely fixed, non-scrolling viewport layout */}
+        <main className="relative z-20 mx-auto flex h-full w-full max-w-[460px] flex-col overflow-hidden pb-[clamp(58px,10dvh,124px)]">
+          <HeroSection />
 
-        {/* Scrollable area containing only the link cards and app download buttons */}
-        <div
-          className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden scroll-smooth"
-          style={{ WebkitOverflowScrolling: 'touch' }}
-        >
-          <main className="relative mx-auto flex w-full max-w-[460px] flex-col pb-[136px] pt-1 sm:pb-[168px]">
-            <nav aria-label="DHYAS.AI links" className="relative z-10 flex flex-col gap-[14px] px-4 sm:px-5">
-              {cards.map((card, i) => (
-                <LinkCard key={card.title} index={i} {...card} />
-              ))}
-            </nav>
+          <nav
+            aria-label="DHYAS.AI links"
+            className="relative z-20 flex min-h-0 flex-1 flex-col justify-center gap-[clamp(6px,1.2dvh,13px)] px-4 sm:px-5"
+          >
+            {cards.map((card, i) => (
+              <LinkCard key={card.title} index={i} {...card} />
+            ))}
+          </nav>
 
-            <AppDownloadSection playStoreUrl={playStoreUrl} appStoreUrl={appStoreUrl} />
-          </main>
-        </div>
+          <AppDownloadSection playStoreUrl={playStoreUrl} appStoreUrl={appStoreUrl} />
+        </main>
 
         {/* Fixed orange & dark-blue decorative bottom waves */}
         <Footer />

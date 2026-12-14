@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-[120px] w-full overflow-hidden sm:h-[150px]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[clamp(64px,11dvh,136px)] w-full overflow-hidden"
     >
       <motion.svg
         viewBox="0 0 400 120"

@@ -34,10 +34,10 @@ export function LinkCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.48, ease: EASE, delay: 0.16 + index * 0.08 }}
+      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.46, ease: EASE, delay: 0.2 + index * 0.08 }}
+      className="min-h-0 flex-1 max-h-[88px]"
     >
       <motion.a
         href={href}
@@ -49,21 +49,20 @@ export function LinkCard({
         whileTap={{ scale: 0.975 }}
         variants={{
           rest: { y: 0, boxShadow: DEFAULT_SHADOW },
-          hover: { y: -4, boxShadow: hoverShadow },
+          hover: { y: -3, boxShadow: hoverShadow },
         }}
         transition={{ duration: 0.22, ease: EASE }}
-        className="group relative flex min-h-[84px] items-stretch overflow-hidden rounded-[30px] bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#1d7cf2] sm:min-h-[92px]"
+        className="group relative flex h-full min-h-[54px] items-stretch overflow-hidden rounded-[clamp(20px,3dvh,30px)] bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#1d7cf2]"
       >
         {/* Icon block with slanted edge + subtle glossy shimmer */}
         <div
-          className="relative w-[86px] shrink-0 overflow-hidden sm:w-[106px]"
+          className="relative w-[clamp(68px,10.5dvh,104px)] shrink-0 overflow-hidden"
           style={{ background: gradient, clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)' }}
         >
           <span
             aria-hidden
             className="absolute -right-3 -top-6 h-14 w-20 rotate-[-18deg] rounded-full bg-white/20"
           />
-          {/* Continuous staggered sheen sweep across icon block */}
           <motion.span
             aria-hidden
             className="pointer-events-none absolute inset-y-0 -left-12 w-10 skew-x-[-20deg] bg-white/25 blur-[1px]"
@@ -79,9 +78,8 @@ export function LinkCard({
           <motion.span
             className="absolute inset-y-0 left-0 flex w-[80%] items-center justify-center text-white"
             initial={{ scale: 0.65, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.45, ease: EASE, delay: 0.22 + index * 0.08 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.42, ease: EASE, delay: 0.26 + index * 0.08 }}
           >
             <motion.span
               className="flex items-center justify-center"
@@ -94,25 +92,25 @@ export function LinkCard({
         </div>
 
         {/* Divider + text */}
-        <div className="-ml-2 flex min-w-0 flex-1 items-center gap-2.5 py-3 pr-1 sm:-ml-1 sm:gap-3">
+        <div className="-ml-2 flex min-w-0 flex-1 items-center gap-2 py-1.5 pr-1 sm:-ml-1 sm:gap-3">
           <motion.span
             aria-hidden
-            className="h-[42px] w-[3px] shrink-0 rounded-full"
+            className="h-[clamp(26px,4.2dvh,42px)] w-[3px] shrink-0 rounded-full"
             style={{ background: color }}
             variants={{ rest: { scaleY: 1 }, hover: { scaleY: 1.16 } }}
             transition={{ duration: 0.2, ease: EASE }}
           />
           <div className="min-w-0 flex-1">
-            <p className="text-[15.5px] font-bold leading-[1.15] tracking-[-0.01em] text-navy sm:text-[18px]">
+            <p className="text-[clamp(13px,1.95dvh,17.5px)] font-bold leading-[1.12] tracking-[-0.01em] text-navy">
               {title}
             </p>
             <p
               className={
                 detailSize === 'lg'
-                  ? 'mt-1 text-[16.5px] font-semibold leading-tight text-ink sm:text-[18.5px]'
+                  ? 'mt-[2px] text-[clamp(13px,1.95dvh,18px)] font-semibold leading-tight text-ink'
                   : detailSize === 'md'
-                    ? 'mt-1 text-[14px] font-medium leading-[1.3] text-ink sm:text-[15px]'
-                    : 'mt-1 text-[13px] font-medium leading-[1.35] text-ink sm:text-[14px]'
+                    ? 'mt-[2px] text-[clamp(11px,1.55dvh,14.5px)] font-medium leading-[1.22] text-ink'
+                    : 'mt-[2px] text-[clamp(10.5px,1.45dvh,13.5px)] font-medium leading-[1.22] text-ink'
               }
             >
               {detail}
@@ -123,14 +121,14 @@ export function LinkCard({
         {/* Arrow with subtle periodic nudge + hover slide */}
         <motion.span
           aria-hidden
-          className="flex w-9 shrink-0 items-center justify-center pr-2.5 sm:w-11 sm:pr-3"
+          className="flex w-8 shrink-0 items-center justify-center pr-2 sm:w-10 sm:pr-3"
           style={{ color }}
           variants={{ rest: { x: 0 }, hover: { x: 6 } }}
           transition={{ duration: 0.2, ease: EASE }}
         >
           <motion.svg
             viewBox="0 0 24 24"
-            className="h-7 w-7"
+            className="h-[clamp(20px,2.8dvh,28px)] w-[clamp(20px,2.8dvh,28px)]"
             fill="none"
             stroke="currentColor"
             strokeWidth="3"

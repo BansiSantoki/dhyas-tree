@@ -14,7 +14,7 @@ export const BUILDING_URL =
  */
 export function HeroSection() {
   return (
-    <header className="relative z-20 mx-auto h-[292px] w-full max-w-[460px] shrink-0 sm:h-[336px]">
+    <header className="relative z-20 mx-auto h-[clamp(178px,26dvh,275px)] w-full max-w-[460px] shrink-0">
       <Header />
 
       {/* Building: slides in from right + gentle float + subtle clipped light gleam */}
@@ -22,15 +22,16 @@ export function HeroSection() {
         initial={{ opacity: 0, x: 30, scale: 0.96 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{ duration: 0.65, ease: EASE, delay: 0.1 }}
-        className="absolute right-0 top-[36px] w-[47%] max-w-[215px] sm:top-[38px]"
+        className="absolute right-0 top-[clamp(10px,2.2dvh,28px)] flex h-[calc(100%-clamp(14px,2.8dvh,34px))] w-[47%] max-w-[205px] justify-end"
       >
         <motion.div
-          animate={{ y: [0, -5, 0] }}
+          className="h-full w-auto"
+          animate={{ y: [0, -4, 0] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
         >
           <svg
             viewBox="0 0 200 278"
-            className="block h-auto w-full drop-shadow-[0_10px_18px_rgba(27,31,94,0.08)]"
+            className="block h-full w-auto max-w-full drop-shadow-[0_10px_18px_rgba(27,31,94,0.08)]"
             role="img"
             aria-label="JK Heights building, home of DHYAS.AI"
           >

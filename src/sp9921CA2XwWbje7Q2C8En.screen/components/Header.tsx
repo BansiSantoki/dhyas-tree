@@ -11,7 +11,7 @@ export const LOGO_URL =
  */
 export function Header() {
   return (
-    <div className="absolute left-0 top-[68px] w-[56%] pl-5 sm:top-[76px] sm:pl-6">
+    <div className="absolute left-0 top-[clamp(20px,4.2dvh,56px)] w-[56%] pl-5 sm:pl-6">
       {/* Logo: smooth fade-in + scale-up + gentle float + interactive hover */}
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: -8 }}
@@ -24,7 +24,7 @@ export function Header() {
           alt="DHYAS.AI – A Media Solutions"
           width={391}
           height={158}
-          className="block h-auto w-full max-w-[210px] select-none"
+          className="block h-auto w-[clamp(132px,20dvh,200px)] max-w-full select-none"
           draggable={false}
           animate={{ y: [0, -4, 0] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
@@ -32,8 +32,8 @@ export function Header() {
       </motion.div>
 
       {/* Tagline: staggered line slide-up + animated brush swooshes */}
-      <div className="mt-4 pl-1">
-        <p className="-rotate-[4deg] font-script text-[17.5px] font-bold leading-[1.25] text-navy min-[360px]:text-[20px] sm:text-[22px]">
+      <div className="mt-[clamp(6px,1.4dvh,16px)] pl-1">
+        <p className="-rotate-[4deg] font-script text-[clamp(14.5px,2.2dvh,21px)] font-bold leading-[1.22] text-navy">
           <motion.span
             className="inline-block"
             initial={{ opacity: 0, y: 12 }}
@@ -55,7 +55,7 @@ export function Header() {
         <motion.svg
           aria-hidden
           viewBox="0 0 150 16"
-          className="mt-3 h-[12px] w-[114px] -rotate-[3deg] min-[360px]:w-[128px]"
+          className="mt-[clamp(4px,1dvh,12px)] h-[clamp(8px,1.2dvh,12px)] w-[clamp(90px,13dvh,128px)] -rotate-[3deg]"
           fill="none"
           animate={{ scaleX: [1, 1.03, 1] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
