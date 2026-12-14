@@ -11,7 +11,7 @@ import { LinkCard } from './components/LinkCard'
 type Props = Partial<typeof args>
 
 export default function Links(props: Props) {
-  const { servicesUrl, playStoreUrl, appStoreUrl } = { ...args, ...props }
+  const { servicesUrl, playStoreUrl, appStoreUrl, locationUrl } = { ...args, ...props }
 
   useEffect(() => {
     document.title = 'DHYAS.AI – A Media Solutions | Empowering Brands, Every Single Day'
@@ -73,7 +73,7 @@ export default function Links(props: Props) {
       label: 'Email ask.dhyas.ai@gmail.com',
     },
     {
-      href: 'https://www.google.com/maps/search/?api=1&query=5th+Floor,+JK+Heights,+Khamla+Road,+Nagpur,+Maharashtra',
+      href: locationUrl,
       title: 'Location',
       detail: '5th Floor, JK Heights, Khamla Road, Nagpur, Maharashtra.',
       detailSize: 'md' as const,
@@ -116,12 +116,14 @@ export default function Links(props: Props) {
 
 export const args = {
   servicesUrl: 'https://www.dhyasai.com/#services',
-  playStoreUrl: 'https://play.google.com/store/apps',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=com.bmac.dhyans.ai',
   appStoreUrl: 'https://www.apple.com/app-store/',
+  locationUrl: 'https://www.google.com/maps/search/?api=1&query=JK+Heights,+Khamla+Road,+Nagpur,+Maharashtra',
 }
 
 export const argTypes = {
   servicesUrl: { control: 'text' },
   playStoreUrl: { control: 'text' },
   appStoreUrl: { control: 'text' },
+  locationUrl: { control: 'text' },
 }
