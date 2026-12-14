@@ -80,7 +80,7 @@ export default function Links(props: Props) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen w-full overflow-x-hidden bg-cream bg-fixed font-sans text-ink">
+      <div className="relative h-screen w-full overflow-hidden bg-cream bg-fixed font-sans text-ink">
         {/* soft sky wash behind the hero */}
         <motion.div
           aria-hidden
