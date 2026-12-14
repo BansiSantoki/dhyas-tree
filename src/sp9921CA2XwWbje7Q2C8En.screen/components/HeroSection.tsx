@@ -10,19 +10,19 @@ export const BUILDING_URL =
   'https://cdn.magicpatterns.com/patterns/generated-images/564c8294-0fb6-46ef-ada0-14113b308930.jpg'
 
 /**
- * Scrollable hero section holding the brand header and JK Heights building image.
+ * Fixed top hero section holding the brand header and JK Heights building image.
  */
 export function HeroSection() {
   return (
-    <header className="relative z-10 mx-auto h-[300px] w-full max-w-[460px] shrink-0 sm:h-[344px]">
+    <header className="relative z-20 mx-auto h-[292px] w-full max-w-[460px] shrink-0 sm:h-[336px]">
       <Header />
 
-      {/* Building: smoothly enters from the right with subtle scale-up + gentle float */}
+      {/* Building: slides in from right + gentle float + subtle clipped light gleam */}
       <motion.div
-        initial={{ opacity: 0, x: 28, scale: 0.97 }}
+        initial={{ opacity: 0, x: 30, scale: 0.96 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
-        transition={{ duration: 0.6, ease: EASE, delay: 0.12 }}
-        className="absolute right-0 top-[42px] w-[47%] max-w-[215px]"
+        transition={{ duration: 0.65, ease: EASE, delay: 0.1 }}
+        className="absolute right-0 top-[36px] w-[47%] max-w-[215px] sm:top-[38px]"
       >
         <motion.div
           animate={{ y: [0, -5, 0] }}
@@ -30,7 +30,7 @@ export function HeroSection() {
         >
           <svg
             viewBox="0 0 200 278"
-            className="block h-auto w-full"
+            className="block h-auto w-full drop-shadow-[0_10px_18px_rgba(27,31,94,0.08)]"
             role="img"
             aria-label="JK Heights building, home of DHYAS.AI"
           >
@@ -38,6 +38,12 @@ export function HeroSection() {
               <clipPath id="dhyas-building-clip">
                 <path d={SHAPE} />
               </clipPath>
+              <linearGradient id="dhyas-building-gleam" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="45%" stopColor="#ffffff" stopOpacity="0.28" />
+                <stop offset="55%" stopColor="#fff7e6" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
             </defs>
             <image
               href={BUILDING_URL}
@@ -48,8 +54,30 @@ export function HeroSection() {
               preserveAspectRatio="xMidYMid slice"
               clipPath="url(#dhyas-building-clip)"
             />
+            {/* Periodic sunlight shimmer masked inside the building frame */}
+            <g clipPath="url(#dhyas-building-clip)">
+              <motion.rect
+                x="-120"
+                y="-40"
+                width="90"
+                height="360"
+                transform="rotate(20 100 139)"
+                fill="url(#dhyas-building-gleam)"
+                animate={{ x: [-140, 260] }}
+                transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 4.5, ease: 'easeInOut' }}
+              />
+            </g>
             <path d={SHAPE} stroke="#ffffff" strokeWidth="3" fill="none" opacity="0.9" />
-            <path d={ORANGE_EDGE} stroke="#f7931e" strokeWidth="6" fill="none" strokeLinecap="round" />
+            <motion.path
+              d={ORANGE_EDGE}
+              stroke="#f7931e"
+              strokeWidth="6"
+              fill="none"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.85, ease: EASE, delay: 0.25 }}
+            />
           </svg>
         </motion.div>
       </motion.div>

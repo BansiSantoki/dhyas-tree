@@ -34,10 +34,10 @@ export function LinkCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, ease: EASE, delay: 0.24 + index * 0.08 }}
+      initial={{ opacity: 0, y: 22, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.48, ease: EASE, delay: 0.16 + index * 0.08 }}
     >
       <motion.a
         href={href}
@@ -54,25 +54,38 @@ export function LinkCard({
         transition={{ duration: 0.22, ease: EASE }}
         className="group relative flex min-h-[84px] items-stretch overflow-hidden rounded-[30px] bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#1d7cf2] sm:min-h-[92px]"
       >
-        {/* Icon block with slanted edge */}
+        {/* Icon block with slanted edge + subtle glossy shimmer */}
         <div
-          className="relative w-[86px] shrink-0 sm:w-[106px]"
+          className="relative w-[86px] shrink-0 overflow-hidden sm:w-[106px]"
           style={{ background: gradient, clipPath: 'polygon(0 0, 100% 0, 78% 100%, 0 100%)' }}
         >
           <span
             aria-hidden
             className="absolute -right-3 -top-6 h-14 w-20 rotate-[-18deg] rounded-full bg-white/20"
           />
+          {/* Continuous staggered sheen sweep across icon block */}
+          <motion.span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 -left-12 w-10 skew-x-[-20deg] bg-white/25 blur-[1px]"
+            animate={{ x: [0, 175] }}
+            transition={{
+              duration: 1.1,
+              repeat: Infinity,
+              repeatDelay: 4.5,
+              delay: 0.8 + index * 0.55,
+              ease: 'easeInOut',
+            }}
+          />
           <motion.span
             className="absolute inset-y-0 left-0 flex w-[80%] items-center justify-center text-white"
-            initial={{ scale: 0.72, opacity: 0 }}
+            initial={{ scale: 0.65, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.42, ease: EASE, delay: 0.28 + index * 0.08 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45, ease: EASE, delay: 0.22 + index * 0.08 }}
           >
             <motion.span
               className="flex items-center justify-center"
-              variants={{ rest: { scale: 1 }, hover: { scale: 1.1 } }}
+              variants={{ rest: { scale: 1 }, hover: { scale: 1.12 } }}
               transition={{ duration: 0.2, ease: EASE }}
             >
               {icon}
@@ -82,7 +95,13 @@ export function LinkCard({
 
         {/* Divider + text */}
         <div className="-ml-2 flex min-w-0 flex-1 items-center gap-2.5 py-3 pr-1 sm:-ml-1 sm:gap-3">
-          <span aria-hidden className="h-[42px] w-[3px] shrink-0 rounded-full" style={{ background: color }} />
+          <motion.span
+            aria-hidden
+            className="h-[42px] w-[3px] shrink-0 rounded-full"
+            style={{ background: color }}
+            variants={{ rest: { scaleY: 1 }, hover: { scaleY: 1.16 } }}
+            transition={{ duration: 0.2, ease: EASE }}
+          />
           <div className="min-w-0 flex-1">
             <p className="text-[15.5px] font-bold leading-[1.15] tracking-[-0.01em] text-navy sm:text-[18px]">
               {title}
@@ -101,15 +120,15 @@ export function LinkCard({
           </div>
         </div>
 
-        {/* Arrow */}
+        {/* Arrow with subtle periodic nudge + hover slide */}
         <motion.span
           aria-hidden
           className="flex w-9 shrink-0 items-center justify-center pr-2.5 sm:w-11 sm:pr-3"
           style={{ color }}
-          variants={{ rest: { x: 0 }, hover: { x: 5 } }}
+          variants={{ rest: { x: 0 }, hover: { x: 6 } }}
           transition={{ duration: 0.2, ease: EASE }}
         >
-          <svg
+          <motion.svg
             viewBox="0 0 24 24"
             className="h-7 w-7"
             fill="none"
@@ -117,9 +136,17 @@ export function LinkCard({
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
+            animate={{ x: [0, 3.5, 0] }}
+            transition={{
+              duration: 1.2,
+              repeat: Infinity,
+              repeatDelay: 2.8,
+              delay: 1 + index * 0.35,
+              ease: 'easeInOut',
+            }}
           >
             <path d="M9 5l7 7-7 7" />
-          </svg>
+          </motion.svg>
         </motion.span>
       </motion.a>
     </motion.div>

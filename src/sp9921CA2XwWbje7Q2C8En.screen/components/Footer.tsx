@@ -1,16 +1,19 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 
-/** Decorative orange + dark-blue wave that closes the page. */
+/** Fixed decorative orange + dark-blue wave anchored at the bottom of the screen. */
 export function Footer() {
   return (
-    <footer aria-hidden className="pointer-events-none relative h-[120px] w-full overflow-hidden sm:h-[150px]">
+    <footer
+      aria-hidden
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-[120px] w-full overflow-hidden sm:h-[150px]"
+    >
       <motion.svg
         viewBox="0 0 400 120"
         preserveAspectRatio="none"
         className="absolute inset-x-[-4%] bottom-0 h-full w-[108%]"
-        animate={{ x: [0, -6, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        animate={{ x: [0, -8, 0], y: [0, 2, 0] }}
+        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
       >
         {/* orange band */}
         <path
@@ -28,8 +31,8 @@ export function Footer() {
         viewBox="0 0 400 120"
         preserveAspectRatio="none"
         className="absolute inset-x-[-4%] bottom-0 h-full w-[108%]"
-        animate={{ x: [0, 6, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        animate={{ x: [0, 8, 0], y: [0, -2, 0] }}
+        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
       >
         <path
           fill="#123a9c"

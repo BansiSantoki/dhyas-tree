@@ -12,22 +12,36 @@ export function AppDownloadSection({ playStoreUrl, appStoreUrl }: Props) {
       initial={{ opacity: 0, y: 18, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, ease: EASE, delay: 0.32 }}
+      transition={{ duration: 0.45, ease: EASE, delay: 0.2 }}
       className="relative z-10 px-4 pb-6 pt-9 sm:px-5"
     >
       <div className="flex items-center justify-center gap-2.5 sm:gap-3">
-        <span aria-hidden className="h-[3px] w-6 shrink-0 rounded-full bg-[#f47c20] min-[380px]:w-10 sm:w-14" />
+        <motion.span
+          aria-hidden
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: EASE, delay: 0.28 }}
+          className="h-[3px] w-6 shrink-0 origin-right rounded-full bg-[#f47c20] min-[380px]:w-10 sm:w-14"
+        />
         <h2
           id="dhyas-app-heading"
           className="whitespace-nowrap text-[16.5px] font-bold tracking-[-0.01em] text-navy min-[380px]:text-[19px] sm:text-[21px]"
         >
           Download the DHYAS AI App
         </h2>
-        <span aria-hidden className="h-[3px] w-6 shrink-0 rounded-full bg-[#f47c20] min-[380px]:w-10 sm:w-14" />
+        <motion.span
+          aria-hidden
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: EASE, delay: 0.28 }}
+          className="h-[3px] w-6 shrink-0 origin-left rounded-full bg-[#f47c20] min-[380px]:w-10 sm:w-14"
+        />
       </div>
 
       <div className="mt-5 flex items-center justify-center gap-3 sm:gap-5">
-        <StoreButton href={playStoreUrl} label="Get it on Google Play" delay={0.38}>
+        <StoreButton href={playStoreUrl} label="Get it on Google Play" delay={0.28}>
           <PlayLogo />
           <span className="flex flex-col items-start leading-none">
             <span className="text-[9.5px] font-medium tracking-[0.02em]">GET IT ON</span>
@@ -36,7 +50,7 @@ export function AppDownloadSection({ playStoreUrl, appStoreUrl }: Props) {
             </span>
           </span>
         </StoreButton>
-        <StoreButton href={appStoreUrl} label="Download on the App Store" delay={0.46}>
+        <StoreButton href={appStoreUrl} label="Download on the App Store" delay={0.36}>
           <AppleLogo />
           <span className="flex flex-col items-start leading-none">
             <span className="text-[9.5px] font-medium">Download on the</span>
@@ -67,18 +81,28 @@ function StoreButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      initial={{ opacity: 0, y: 12, scale: 0.95 }}
+      initial={{ opacity: 0, y: 14, scale: 0.94 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      whileHover={{
-        scale: 1.04,
-        y: -2,
-        boxShadow: '0 10px 22px rgba(0, 0, 0, 0.26)',
-      }}
+      whileHover="hover"
       whileTap={{ scale: 0.96 }}
+      variants={{
+        hover: {
+          scale: 1.045,
+          y: -3,
+          boxShadow: '0 12px 24px rgba(0, 0, 0, 0.28)',
+        },
+      }}
       transition={{ duration: 0.22, ease: EASE, delay }}
-      className="flex h-[50px] w-[138px] items-center justify-center gap-2 rounded-[9px] border border-[#a6a6a6] bg-black px-2.5 text-white shadow-[0_4px_10px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#1d7cf2] focus-visible:ring-offset-2 min-[380px]:w-[150px] sm:h-[54px] sm:w-[164px]"
+      className="relative flex h-[50px] w-[138px] items-center justify-center gap-2 overflow-hidden rounded-[9px] border border-[#a6a6a6] bg-black px-2.5 text-white shadow-[0_4px_10px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#1d7cf2] focus-visible:ring-offset-2 min-[380px]:w-[150px] sm:h-[54px] sm:w-[164px]"
     >
+      {/* Subtle diagonal gleam on hover */}
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 -left-10 w-8 skew-x-[-20deg] bg-white/20 blur-[1px]"
+        variants={{ hover: { x: 220 } }}
+        transition={{ duration: 0.55, ease: 'easeInOut' }}
+      />
       {children}
     </motion.a>
   )

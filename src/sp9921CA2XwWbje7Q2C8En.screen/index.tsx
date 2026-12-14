@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion'
 
 import { AppDownloadSection } from './components/AppDownloadSection'
 import { FixedBackground } from './components/FixedBackground'
+import { Footer } from './components/Footer'
 import { HeroSection } from './components/HeroSection'
 import { ClapperIcon, GlobeIcon, MailIcon, PinIcon, WhatsAppIcon } from './components/Icons'
 import { LinkCard } from './components/LinkCard'
@@ -86,19 +87,20 @@ export default function Links(props: Props) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative isolate h-dvh w-full overflow-hidden font-sans text-ink">
-        {/* Independent fixed decorative background layer */}
+      <div className="relative isolate flex h-dvh w-full flex-col overflow-hidden font-sans text-ink">
+        {/* Fixed cream/blue decorative background layer */}
         <FixedBackground />
 
-        {/* Smoothly scrollable foreground layer */}
+        {/* Fixed top hero (logo, tagline, building image) — stays stationary while cards scroll */}
+        <HeroSection />
+
+        {/* Scrollable area containing only the link cards and app download buttons */}
         <div
-          className="relative z-10 h-dvh w-full overflow-y-auto overflow-x-hidden scroll-smooth"
+          className="relative z-10 min-h-0 flex-1 overflow-y-auto overflow-x-hidden scroll-smooth"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
-          <main className="relative mx-auto flex w-full max-w-[460px] flex-col pb-[136px] sm:pb-[168px]">
-            <HeroSection />
-
-            <nav aria-label="DHYAS.AI links" className="relative z-10 flex flex-col gap-[14px] px-4 pt-0 sm:px-5">
+          <main className="relative mx-auto flex w-full max-w-[460px] flex-col pb-[136px] pt-1 sm:pb-[168px]">
+            <nav aria-label="DHYAS.AI links" className="relative z-10 flex flex-col gap-[14px] px-4 sm:px-5">
               {cards.map((card, i) => (
                 <LinkCard key={card.title} index={i} {...card} />
               ))}
@@ -107,6 +109,9 @@ export default function Links(props: Props) {
             <AppDownloadSection playStoreUrl={playStoreUrl} appStoreUrl={appStoreUrl} />
           </main>
         </div>
+
+        {/* Fixed orange & dark-blue decorative bottom waves */}
+        <Footer />
       </div>
     </MotionConfig>
   )
