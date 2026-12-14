@@ -22,6 +22,13 @@ export default function Links(props: Props) {
       document.head.appendChild(meta)
     }
     meta.setAttribute('content', 'Empowering Brands, Every Single Day.')
+    if (!document.querySelector('link[rel="icon"]')) {
+      const icon = document.createElement('link')
+      icon.setAttribute('rel', 'icon')
+      icon.setAttribute('type', 'image/png')
+      icon.setAttribute('href', '/favicon-32x32.png')
+      document.head.appendChild(icon)
+    }
   }, [])
 
   const cards = [
