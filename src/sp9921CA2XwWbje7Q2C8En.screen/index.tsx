@@ -14,17 +14,14 @@ export default function Links(props: Props) {
   const { servicesUrl, playStoreUrl, appStoreUrl, locationUrl } = { ...args, ...props }
 
   useEffect(() => {
-    document.title = 'DHYAS.AI – A Media Solutions | Empowering Brands, Every Single Day'
+    document.title = 'DHYAS.AI | A MEDIA SOLUTIONS'
     let meta = document.querySelector('meta[name="description"]')
     if (!meta) {
       meta = document.createElement('meta')
       meta.setAttribute('name', 'description')
       document.head.appendChild(meta)
     }
-    meta.setAttribute(
-      'content',
-      'DHYAS.AI – A Media Solutions, Nagpur. Model videos, daily graphics, video design, content writing and branding. Get your free demo on WhatsApp.'
-    )
+    meta.setAttribute('content', 'Empowering Brands, Every Single Day.')
   }, [])
 
   const cards = [
