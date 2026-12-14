@@ -92,7 +92,7 @@ export default function Links(props: Props) {
         <main className="relative mx-auto w-full max-w-[460px]">
           <HeroSection />
 
-          <nav aria-label="DHYAS.AI links" className="relative z-10 -mt-1 flex flex-col gap-[14px] px-4 sm:px-5">
+          <nav aria-label="DHYAS.AI links" className="relative z-10 flex flex-col gap-[14px] px-4 pt-[300px] sm:px-5 sm:pt-[330px]">
             {cards.map((card, i) => (
               <LinkCard key={card.title} index={i} {...card} />
             ))}

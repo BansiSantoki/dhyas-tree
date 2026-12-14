@@ -9,7 +9,7 @@ export const BUILDING_URL =
 
 export function HeroSection() {
   return (
-    <header className="relative h-[300px] sm:h-[330px]">
+    <header className="fixed inset-x-0 top-0 z-20 mx-auto h-[300px] w-full max-w-[460px] sm:h-[330px]">
       {/* Brand column */}
       <div className="absolute left-0 top-[72px] w-[56%] pl-5 sm:top-[80px] sm:pl-6">
         <motion.div
@@ -70,24 +70,29 @@ export function HeroSection() {
         transition={{ duration: 0.3, ease: EASE, delay: 0.08 }}
         className="absolute right-0 top-[42px] w-[47%] max-w-[215px]"
       >
-        <svg viewBox="0 0 200 278" className="block h-auto w-full" role="img" aria-label="JK Heights building, home of DHYAS.AI">
-          <defs>
-            <clipPath id="dhyas-building-clip">
-              <path d={SHAPE} />
-            </clipPath>
-          </defs>
-          <image
-            href={BUILDING_URL}
-            x="0"
-            y="0"
-            width="200"
-            height="278"
-            preserveAspectRatio="xMidYMid slice"
-            clipPath="url(#dhyas-building-clip)"
-          />
-          <path d={SHAPE} stroke="#ffffff" strokeWidth="3" fill="none" opacity="0.9" />
-          <path d={ORANGE_EDGE} stroke="#f7931e" strokeWidth="6" fill="none" strokeLinecap="round" />
-        </svg>
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <svg viewBox="0 0 200 278" className="block h-auto w-full" role="img" aria-label="JK Heights building, home of DHYAS.AI">
+            <defs>
+              <clipPath id="dhyas-building-clip">
+                <path d={SHAPE} />
+              </clipPath>
+            </defs>
+            <image
+              href={BUILDING_URL}
+              x="0"
+              y="0"
+              width="200"
+              height="278"
+              preserveAspectRatio="xMidYMid slice"
+              clipPath="url(#dhyas-building-clip)"
+            />
+            <path d={SHAPE} stroke="#ffffff" strokeWidth="3" fill="none" opacity="0.9" />
+            <path d={ORANGE_EDGE} stroke="#f7931e" strokeWidth="6" fill="none" strokeLinecap="round" />
+          </svg>
+        </motion.div>
       </motion.div>
     </header>
   )
