@@ -1,0 +1,29 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORT — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@theme {
+  --font-sans: 'Hind', system-ui, sans-serif;
+  --font-script: 'Kalam', cursive;
+  --color-navy: #1b1f5e;
+  --color-ink: #23264a;
+  --color-cream: #fbf7f1;
+  --color-brand-orange: #f7931e;
+  --color-brand-blue: #123a9c;
+}
+
+html,
+body {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(217, 236, 251, 0.82), transparent 34%),
+    radial-gradient(circle at 88% 72%, rgba(247, 147, 30, 0.08), transparent 28%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
