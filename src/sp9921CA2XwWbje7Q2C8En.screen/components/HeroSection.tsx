@@ -1,80 +1,39 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 
+import { Header, LOGO_URL } from './Header'
+
 const EASE = [0.23, 1, 0.32, 1] as const
 
-export const LOGO_URL = 'https://cdn.magicpatterns.com/uploads/u6NvmRdc9fB1ECVnD9f44p/dhyas_ai_logo_transparent.png'
+export { LOGO_URL }
 export const BUILDING_URL =
   'https://cdn.magicpatterns.com/patterns/generated-images/564c8294-0fb6-46ef-ada0-14113b308930.jpg'
 
+/**
+ * Scrollable hero section holding the brand header and JK Heights building image.
+ */
 export function HeroSection() {
   return (
-    <header className="fixed inset-x-0 top-0 z-20 mx-auto h-[300px] w-full max-w-[460px] sm:h-[330px]">
-      {/* Brand column */}
-      <div className="absolute left-0 top-[72px] w-[56%] pl-5 sm:top-[80px] sm:pl-6">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3, ease: EASE }}
-        >
-          <motion.img
-            src={LOGO_URL}
-            alt="DHYAS.AI – A Media Solutions"
-            width={391}
-            height={158}
-            className="block h-auto w-full max-w-[210px] select-none"
-            draggable={false}
-            animate={{ y: [0, -3, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-          />
-        </motion.div>
+    <header className="relative z-10 mx-auto h-[300px] w-full max-w-[460px] shrink-0 sm:h-[344px]">
+      <Header />
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: EASE, delay: 0.15 }}
-          className="mt-4 pl-1"
-        >
-          <p className="-rotate-[4deg] font-script text-[20px] font-bold leading-[1.25] text-navy sm:text-[22px]">
-            Empowering Brands,
-            <br />
-            Every Single Day
-          </p>
-          <svg
-            aria-hidden
-            viewBox="0 0 150 16"
-            className="mt-3 h-[12px] w-[128px] -rotate-[3deg]"
-            fill="none"
-          >
-            <path
-              d="M3 12 C 40 4, 95 2, 147 5"
-              stroke="#f47c20"
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-            <path
-              d="M14 14 C 50 9, 90 8, 120 9"
-              stroke="#f7a23e"
-              strokeWidth="2"
-              strokeLinecap="round"
-              opacity="0.8"
-            />
-          </svg>
-        </motion.div>
-      </div>
-
-      {/* Building */}
+      {/* Building: smoothly enters from the right with subtle scale-up + gentle float */}
       <motion.div
-        initial={{ opacity: 0, x: 24 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.3, ease: EASE, delay: 0.08 }}
+        initial={{ opacity: 0, x: 28, scale: 0.97 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: EASE, delay: 0.12 }}
         className="absolute right-0 top-[42px] w-[47%] max-w-[215px]"
       >
         <motion.div
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
         >
-          <svg viewBox="0 0 200 278" className="block h-auto w-full" role="img" aria-label="JK Heights building, home of DHYAS.AI">
+          <svg
+            viewBox="0 0 200 278"
+            className="block h-auto w-full"
+            role="img"
+            aria-label="JK Heights building, home of DHYAS.AI"
+          >
             <defs>
               <clipPath id="dhyas-building-clip">
                 <path d={SHAPE} />

@@ -9,36 +9,40 @@ export function AppDownloadSection({ playStoreUrl, appStoreUrl }: Props) {
   return (
     <motion.section
       aria-labelledby="dhyas-app-heading"
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.3, ease: EASE }}
+      initial={{ opacity: 0, y: 18, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45, ease: EASE, delay: 0.32 }}
       className="relative z-10 px-4 pb-6 pt-9 sm:px-5"
     >
-      <div className="flex items-center justify-center gap-3">
-        <span aria-hidden className="h-[3px] w-10 shrink-0 rounded-full bg-[#f47c20] sm:w-14" />
+      <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+        <span aria-hidden className="h-[3px] w-6 shrink-0 rounded-full bg-[#f47c20] min-[380px]:w-10 sm:w-14" />
         <h2
           id="dhyas-app-heading"
-          className="whitespace-nowrap text-[19px] font-bold tracking-[-0.01em] text-navy sm:text-[21px]"
+          className="whitespace-nowrap text-[16.5px] font-bold tracking-[-0.01em] text-navy min-[380px]:text-[19px] sm:text-[21px]"
         >
           Download the DHYAS AI App
         </h2>
-        <span aria-hidden className="h-[3px] w-10 shrink-0 rounded-full bg-[#f47c20] sm:w-14" />
+        <span aria-hidden className="h-[3px] w-6 shrink-0 rounded-full bg-[#f47c20] min-[380px]:w-10 sm:w-14" />
       </div>
 
       <div className="mt-5 flex items-center justify-center gap-3 sm:gap-5">
-        <StoreButton href={playStoreUrl} label="Get it on Google Play">
+        <StoreButton href={playStoreUrl} label="Get it on Google Play" delay={0.38}>
           <PlayLogo />
           <span className="flex flex-col items-start leading-none">
             <span className="text-[9.5px] font-medium tracking-[0.02em]">GET IT ON</span>
-            <span className="mt-[3px] text-[18px] font-semibold tracking-[-0.01em]">Google Play</span>
+            <span className="mt-[3px] text-[16.5px] font-semibold tracking-[-0.01em] min-[380px]:text-[18px]">
+              Google Play
+            </span>
           </span>
         </StoreButton>
-        <StoreButton href={appStoreUrl} label="Download on the App Store">
+        <StoreButton href={appStoreUrl} label="Download on the App Store" delay={0.46}>
           <AppleLogo />
           <span className="flex flex-col items-start leading-none">
             <span className="text-[9.5px] font-medium">Download on the</span>
-            <span className="mt-[3px] text-[18px] font-semibold tracking-[-0.01em]">App Store</span>
+            <span className="mt-[3px] text-[16.5px] font-semibold tracking-[-0.01em] min-[380px]:text-[18px]">
+              App Store
+            </span>
           </span>
         </StoreButton>
       </div>
@@ -46,17 +50,34 @@ export function AppDownloadSection({ playStoreUrl, appStoreUrl }: Props) {
   )
 }
 
-function StoreButton({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+function StoreButton({
+  href,
+  label,
+  delay,
+  children,
+}: {
+  href: string
+  label: string
+  delay: number
+  children: React.ReactNode
+}) {
   return (
     <motion.a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.16, ease: EASE }}
-      className="flex h-[50px] w-[150px] items-center justify-center gap-2 rounded-[9px] border border-[#a6a6a6] bg-black px-2.5 text-white shadow-[0_4px_10px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#1d7cf2] focus-visible:ring-offset-2 sm:h-[54px] sm:w-[164px]"
+      initial={{ opacity: 0, y: 12, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      whileHover={{
+        scale: 1.04,
+        y: -2,
+        boxShadow: '0 10px 22px rgba(0, 0, 0, 0.26)',
+      }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ duration: 0.22, ease: EASE, delay }}
+      className="flex h-[50px] w-[138px] items-center justify-center gap-2 rounded-[9px] border border-[#a6a6a6] bg-black px-2.5 text-white shadow-[0_4px_10px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#1d7cf2] focus-visible:ring-offset-2 min-[380px]:w-[150px] sm:h-[54px] sm:w-[164px]"
     >
       {children}
     </motion.a>

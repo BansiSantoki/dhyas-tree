@@ -1,15 +1,16 @@
 import React, { useEffect } from 'react'
-import { MotionConfig, motion } from 'framer-motion'
+import { MotionConfig } from 'framer-motion'
 
+import { AppDownloadSection } from './components/AppDownloadSection'
+import { FixedBackground } from './components/FixedBackground'
 import { HeroSection } from './components/HeroSection'
+import { ClapperIcon, GlobeIcon, MailIcon, PinIcon, WhatsAppIcon } from './components/Icons'
 import { LinkCard } from './components/LinkCard'
-import { Footer } from './components/Footer'
-import { WhatsAppIcon, GlobeIcon, ClapperIcon, MailIcon, PinIcon } from './components/Icons'
 
 type Props = Partial<typeof args>
 
 export default function Links(props: Props) {
-  const { servicesUrl } = { ...args, ...props }
+  const { servicesUrl, playStoreUrl, appStoreUrl } = { ...args, ...props }
 
   useEffect(() => {
     document.title = 'DHYAS.AI – A Media Solutions | Empowering Brands, Every Single Day'
@@ -32,6 +33,7 @@ export default function Links(props: Props) {
       detail: '+91 99600 65866',
       detailSize: 'lg' as const,
       color: '#22b33a',
+      glowColor: 'rgba(34, 179, 58, 0.28)',
       gradient: 'linear-gradient(135deg, #4be35a 0%, #16a33a 100%)',
       icon: <WhatsAppIcon />,
       label: 'Chat with DHYAS.AI on WhatsApp',
@@ -42,6 +44,7 @@ export default function Links(props: Props) {
       detail: 'www.dhyasai.com',
       detailSize: 'lg' as const,
       color: '#1d7cf2',
+      glowColor: 'rgba(29, 124, 242, 0.28)',
       gradient: 'linear-gradient(135deg, #3fb4ff 0%, #1463e6 100%)',
       icon: <GlobeIcon />,
       label: 'Open www.dhyasai.com',
@@ -52,6 +55,7 @@ export default function Links(props: Props) {
       detail: 'Model Videos | Daily Graphics | Video Design | Content Writing | Branding',
       detailSize: 'sm' as const,
       color: '#e8247d',
+      glowColor: 'rgba(232, 36, 125, 0.26)',
       gradient: 'linear-gradient(135deg, #ff4fa0 0%, #d6126a 100%)',
       icon: <ClapperIcon />,
       label: 'Explore DHYAS.AI creative services',
@@ -62,48 +66,47 @@ export default function Links(props: Props) {
       detail: 'ask.dhyas.ai@gmail.com',
       detailSize: 'lg' as const,
       color: '#9b35c9',
+      glowColor: 'rgba(155, 53, 201, 0.28)',
       gradient: 'linear-gradient(135deg, #c35ce8 0%, #8a25bf 100%)',
       icon: <MailIcon />,
       label: 'Email ask.dhyas.ai@gmail.com',
     },
     {
-      href: 'https://www.google.com/maps/search/?api=1&query=JK+Heights,+Khamla+Road,+Nagpur,+Maharashtra',
+      href: 'https://www.google.com/maps/search/?api=1&query=5th+Floor,+JK+Heights,+Khamla+Road,+Nagpur,+Maharashtra',
       title: 'Location',
       detail: '5th Floor, JK Heights, Khamla Road, Nagpur, Maharashtra.',
       detailSize: 'md' as const,
       color: '#f5851f',
+      glowColor: 'rgba(245, 133, 31, 0.28)',
       gradient: 'linear-gradient(135deg, #ffad2e 0%, #f2711c 100%)',
       icon: <PinIcon />,
-      label: 'Open JK Heights, Khamla Road, Nagpur in Google Maps',
+      label: 'Open 5th Floor, JK Heights, Khamla Road, Nagpur in Google Maps',
     },
   ]
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative h-screen w-full overflow-hidden bg-cream bg-fixed font-sans text-ink">
-        {/* soft sky wash behind the hero */}
-        <motion.div
-          aria-hidden
-          className="pointer-events-none fixed -left-24 -top-24 h-[420px] w-[520px] rounded-full bg-[#d9ecfb] opacity-80 blur-3xl"
-          animate={{ scale: [1, 1.08, 1], opacity: [0.72, 0.88, 0.72] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        />
+      <div className="relative isolate h-dvh w-full overflow-hidden font-sans text-ink">
+        {/* Independent fixed decorative background layer */}
+        <FixedBackground />
 
-        <main className="relative mx-auto w-full max-w-[460px]">
-          <HeroSection />
+        {/* Smoothly scrollable foreground layer */}
+        <div
+          className="relative z-10 h-dvh w-full overflow-y-auto overflow-x-hidden scroll-smooth"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
+          <main className="relative mx-auto flex w-full max-w-[460px] flex-col pb-[136px] sm:pb-[168px]">
+            <HeroSection />
 
-          <nav
-            aria-label="DHYAS.AI links"
-            className="relative z-10 mt-[300px] flex h-[calc(100vh-300px)] flex-col gap-[14px] overflow-y-auto px-4 pt-0 sm:mt-[330px] sm:h-[calc(100vh-330px)] sm:px-5"
-          >
-            {cards.map((card, i) => (
-              <LinkCard key={card.title} index={i} {...card} />
-            ))}
-          </nav>
+            <nav aria-label="DHYAS.AI links" className="relative z-10 flex flex-col gap-[14px] px-4 pt-0 sm:px-5">
+              {cards.map((card, i) => (
+                <LinkCard key={card.title} index={i} {...card} />
+              ))}
+            </nav>
 
-        </main>
-
-        <Footer />
+            <AppDownloadSection playStoreUrl={playStoreUrl} appStoreUrl={appStoreUrl} />
+          </main>
+        </div>
       </div>
     </MotionConfig>
   )
@@ -111,8 +114,12 @@ export default function Links(props: Props) {
 
 export const args = {
   servicesUrl: 'https://www.dhyasai.com/#services',
+  playStoreUrl: 'https://play.google.com/store/apps',
+  appStoreUrl: 'https://www.apple.com/app-store/',
 }
 
 export const argTypes = {
   servicesUrl: { control: 'text' },
+  playStoreUrl: { control: 'text' },
+  appStoreUrl: { control: 'text' },
 }
