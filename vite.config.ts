@@ -19,7 +19,7 @@ function resolveSiteUrl(): string {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`
   }
-  return 'https://dhyas-tree.vercel.app'
+  return 'https://www.dhyasai.com'
 }
 
 function ogSiteUrlPlugin(): Plugin {
