@@ -21,7 +21,10 @@ export default function Links(props: Props) {
       meta.setAttribute('name', 'description')
       document.head.appendChild(meta)
     }
-    meta.setAttribute('content', 'Empowering Brands, Every Single Day.')
+    meta.setAttribute(
+      'content',
+      'Model Videos, Daily Graphics, Video Design, Content Writing & Branding. Empowering Brands, Every Single Day.'
+    )
     if (!document.querySelector('link[rel="icon"]')) {
       const icon = document.createElement('link')
       icon.setAttribute('rel', 'icon')
@@ -96,7 +99,7 @@ export default function Links(props: Props) {
         <FixedBackground />
 
         {/* Completely fixed, non-scrolling viewport layout */}
-        <main className="relative z-20 mx-auto flex h-full w-full max-w-[460px] flex-col overflow-hidden pb-[clamp(58px,10dvh,124px)]">
+        <main className="relative z-20 mx-auto flex h-full w-full max-w-115 flex-col overflow-hidden pb-[clamp(58px,10dvh,124px)]">
           <HeroSection />
 
           <nav
